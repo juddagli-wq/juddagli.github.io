@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velora Beauty | Güzellik & Bakım Merkezi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FDF9F4;
+    --blush: #E8C4B8;
+    --blush-dark: #C9967F;
+    --rose: #B8715A;
+    --rose-deep: #8B4A35;
+    --charcoal: #2C2420;
+    --warm-gray: #7A6E68;
+    --light-gray: #EDE8E3;
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 22px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,180,160,0.2);
+    transition: padding 0.3s;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    color: var(--charcoal);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .logo span {
+    color: var(--rose);
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    font-weight: 400;
+    transition: color 0.3s;
+  }
+
+  nav ul a:hover { color: var(--rose); }
+
+  .nav-cta {
+    background: var(--rose);
+    color: white !important;
+    padding: 10px 24px;
+    border-radius: 0;
+    letter-spacing: 2px !important;
+    transition: background 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--rose-deep) !important; color: white !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rose);
+    border: 1px solid var(--blush);
+    padding: 8px 20px;
+    margin-bottom: 40px;
+    width: fit-content;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 5vw, 76px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--charcoal);
+    margin-bottom: 28px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: var(--warm-gray);
+    line-height: 1.8;
+    max-width: 420px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--charcoal);
+    color: white;
+    text-decoration: none;
+    padding: 16px 40px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: background 0.3s;
+    font-family: 'Jost', sans-serif;
+  }
+
+  .btn-primary:hover { background: var(--rose-deep); }
+
+  .btn-secondary {
+    border: 1px solid var(--charcoal);
+    color: var(--charcoal);
+    text-decoration: none;
+    padding: 16px 40px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    font-family: 'Jost', sans-serif;
+  }
+
+  .btn-secondary:hover {
+    background: var(--charcoal);
+    color: white;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid var(--light-gray);
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--charcoal);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--light-gray);
+  }
+
+  .hero-img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-img-placeholder img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-overlay-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.12);
+    letter-spacing: -4px;
+    line-height: 1;
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    font-style: italic;
+  }
+
+  .hero-card {
+    position: absolute;
+    bottom: 60px;
+    right: -30px;
+    background: white;
+    padding: 24px 32px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    min-width: 200px;
+  }
+
+  .hero-card-rating {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--charcoal);
+    display: block;
+  }
+
+  .hero-card-stars {
+    color: var(--gold);
+    font-size: 14px;
+    display: block;
+    margin: 4px 0 6px;
+    letter-spacing: 2px;
+  }
+
+  .hero-card-text {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--warm-gray);
+    text-transform: uppercase;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    background: var(--charcoal);
+    padding: 18px 0;
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    display: flex;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-item {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    padding: 0 40px;
+    white-space: nowrap;
+  }
+
+  .marquee-dot {
+    color: var(--rose);
+    margin: 0 4px;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* INTRO */
+  .intro {
+    padding: 120px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .intro-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .intro h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 3.5vw, 54px);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--charcoal);
+  }
+
+  .intro h2 em { font-style: italic; color: var(--rose); }
+
+  .intro-right p {
+    font-size: 15px;
+    color: var(--warm-gray);
+    line-height: 1.9;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .intro-features {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .intro-feature {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--charcoal);
+    letter-spacing: 0.5px;
+  }
+
+  .feature-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--rose);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 80px 80px 120px;
+    background: var(--warm-white);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 3.5vw, 52px);
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1.2;
+  }
+
+  .section-header h2 em { font-style: italic; color: var(--rose); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .service-card {
+    background: white;
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease;
+    cursor: pointer;
+  }
+
+  .service-card:hover { transform: translateY(-4px); }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--rose);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--light-gray);
+    line-height: 1;
+    margin-bottom: 24px;
+    transition: color 0.3s;
+  }
+
+  .service-card:hover .service-num { color: var(--gold-light); }
+
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 14px;
+  }
+
+  .service-card p {
+    font-size: 13px;
+    color: var(--warm-gray);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .service-arrow {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all 0.3s;
+  }
+
+  .service-card:hover .service-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* GALLERY */
+  .gallery {
+    padding: 120px 80px;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 280px 280px;
+    gap: 12px;
+    margin-top: 60px;
+  }
+
+  .gallery-item {
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .gallery-item:first-child {
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+  }
+
+  .gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s ease;
+  }
+
+  .gallery-item:hover .gallery-placeholder { transform: scale(1.05); }
+
+  .gallery-placeholder.g1 { background: linear-gradient(135deg, #D4A898, #B8715A); }
+  .gallery-placeholder.g2 { background: linear-gradient(135deg, #C9A96E, #E8D5B0); }
+  .gallery-placeholder.g3 { background: linear-gradient(135deg, #A8C4B8, #7A9E90); }
+  .gallery-placeholder.g4 { background: linear-gradient(135deg, #C4A8C4, #9E7A9E); }
+  .gallery-placeholder.g5 { background: linear-gradient(135deg, #B8C4A8, #8A9E7A); }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(44,36,32,0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.4s;
+  }
+
+  .gallery-item:hover .gallery-overlay { background: rgba(44,36,32,0.4); }
+
+  .gallery-overlay-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: white;
+    letter-spacing: 3px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s;
+    text-transform: uppercase;
+  }
+
+  .gallery-item:hover .gallery-overlay-text {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* REVIEWS */
+  .reviews {
+    background: var(--charcoal);
+    padding: 120px 80px;
+    color: white;
+  }
+
+  .reviews .section-label { color: var(--blush); }
+
+  .reviews .section-header h2 { color: white; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .review-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 40px;
+    transition: background 0.3s;
+  }
+
+  .review-card:hover { background: rgba(255,255,255,0.08); }
+
+  .review-stars {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+  }
+
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+
+  .review-author {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blush);
+  }
+
+  /* INSTAGRAM */
+  .instagram {
+    padding: 120px 80px;
+    background: var(--warm-white);
+  }
+
+  .instagram-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 50px;
+  }
+
+  .insta-item {
+    aspect-ratio: 1;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .insta-placeholder {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease;
+  }
+
+  .insta-item:hover .insta-placeholder { transform: scale(1.08); }
+
+  .ip1 { background: linear-gradient(135deg, #E8C4B8, #C9967F); }
+  .ip2 { background: linear-gradient(135deg, #D4C4A8, #B8A07A); }
+  .ip3 { background: linear-gradient(135deg, #C4D4E8, #7A9EC9); }
+  .ip4 { background: linear-gradient(135deg, #D4E8C4, #9EC97A); }
+  .ip5 { background: linear-gradient(135deg, #E8C4D4, #C97A9E); }
+
+  .insta-handle {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .insta-handle a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-style: italic;
+    color: var(--rose);
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: color 0.3s;
+  }
+
+  .insta-handle a:hover { color: var(--rose-deep); }
+
+  /* CONTACT */
+  .contact {
+    padding: 120px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .contact-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 3.5vw, 52px);
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1.2;
+    margin-bottom: 30px;
+  }
+
+  .contact-left h2 em { font-style: italic; color: var(--rose); }
+
+  .contact-left p {
+    font-size: 15px;
+    color: var(--warm-gray);
+    line-height: 1.9;
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--light-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--rose);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .contact-item-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .contact-item-value {
+    font-size: 14px;
+    color: var(--charcoal);
+  }
+
+  .contact-right {
+    background: white;
+    padding: 50px;
+    border: 1px solid var(--light-gray);
+  }
+
+  .contact-right h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--charcoal);
+    margin-bottom: 32px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    border: 1px solid var(--light-gray);
+    padding: 14px 16px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    color: var(--charcoal);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.3s;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--rose);
+  }
+
+  .form-group textarea { height: 100px; resize: none; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--rose);
+    color: white;
+    border: none;
+    padding: 16px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 8px;
+  }
+
+  .form-submit:hover { background: var(--rose-deep); }
+
+  /* WHATSAPP */
+  .whatsapp-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #25D366;
+    color: white;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    z-index: 999;
+    transition: transform 0.3s;
+    font-size: 24px;
+  }
+
+  .whatsapp-btn:hover { transform: scale(1.1); }
+
+  /* FOOTER */
+  footer {
+    background: #1A1210;
+    color: rgba(255,255,255,0.5);
+    padding: 60px 80px 40px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 50px;
+  }
+
+  .footer-brand .logo {
+    display: block;
+    margin-bottom: 20px;
+    color: white;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 280px;
+    font-weight: 300;
+  }
+
+  .footer-col h4 {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 24px;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li { margin-bottom: 12px; }
+
+  .footer-col ul a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+
+  .footer-col ul a:hover { color: var(--blush); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+  }
+
+  .footer-bottom a {
+    color: rgba(255,255,255,0.3);
+    text-decoration: none;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * {
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.25s; }
+  .hero-desc { animation-delay: 0.4s; }
+  .hero-btns { animation-delay: 0.55s; }
+  .hero-stats { animation-delay: 0.7s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    nav { padding: 18px 30px; }
+    nav ul { gap: 24px; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { height: 50vh; }
+    .hero-left { padding: 80px 30px 60px; }
+    .intro, .contact { grid-template-columns: 1fr; gap: 40px; padding: 80px 30px; }
+    .services { padding: 80px 30px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .gallery { padding: 80px 30px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+    .gallery-item:first-child { grid-column: 1 / 3; grid-row: auto; height: 300px; }
+    .reviews { padding: 80px 30px; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .instagram { padding: 80px 30px; }
+    .instagram-grid { grid-template-columns: repeat(3, 1fr); }
+    .instagram-grid .insta-item:nth-child(n+4) { display: none; }
+    footer { padding: 60px 30px 30px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-brand { grid-column: 1 / 3; }
+  }
+
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-brand { grid-column: auto; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Velora <span>Beauty</span></a>
+  <ul>
+    <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="#galeri">Galeri</a></li>
+    <li><a href="#yorumlar">Yorumlar</a></li>
+    <li><a href="#iletisim">İletişim</a></li>
+    <li><a href="#iletisim" class="nav-cta">Randevu Al</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-badge">Premium Güzellik & Bakım Merkezi</span>
+    <h1>Güzelliğinizi <em>Yeniden</em> Keşfedin</h1>
+    <p class="hero-desc">Velora Beauty'de her müşterimize özel bakım sunuyor, sizi en iyi hissettirecek güzellik deneyimini yaşatıyoruz.</p>
+    <div class="hero-btns">
+      <a href="#iletisim" class="btn-primary">Randevu Al</a>
+      <a href="#hizmetler" class="btn-secondary">Hizmetlerimiz</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">5+</span>
+        <span class="stat-label">Yıl Deneyim</span>
+      </div>
+      <div>
+        <span class="stat-num">3K+</span>
+        <span class="stat-label">Mutlu Müşteri</span>
+      </div>
+      <div>
+        <span class="stat-num">4.9</span>
+        <span class="stat-label">Google Puanı</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <img src="hero.jpg" alt="Velora Beauty">
+      <span class="hero-overlay-text">Beauty</span>
+      <div class="hero-card">
+        <span class="hero-card-rating">4.9</span>
+        <span class="hero-card-stars">★★★★★</span>
+        <span class="hero-card-text">Google Yorumları</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Cilt Bakımı <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Lazer Epilasyon <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Kalıcı Makyaj <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">İpek Kirpik <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Manikür & Pedikür <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Saç Bakımı <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Masaj <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Cilt Bakımı <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Lazer Epilasyon <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Kalıcı Makyaj <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">İpek Kirpik <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Manikür & Pedikür <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Saç Bakımı <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Masaj <span class="marquee-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro-left">
+    <span class="intro-label">Hakkımızda</span>
+    <h2>Güzellik bir <em>sanat,</em> biz ise sanatçıyız</h2>
+  </div>
+  <div class="intro-right">
+    <p>Velora Beauty olarak her müşterimize, kendi güzelliğini en iyi şekilde ortaya çıkarmak için özel bir deneyim sunuyoruz. Uzman ekibimiz ve premium ürünlerimizle güzellik bakımında fark yaratıyoruz.</p>
+    <p>Modern ekipmanlarımız ve yılların tecrübesiyle her işlemde en yüksek standardı hedefliyoruz.</p>
+    <div class="intro-features">
+      <div class="intro-feature"><div class="feature-dot"></div>Sertifikalı ve uzman güzellik uzmanları</div>
+      <div class="intro-feature"><div class="feature-dot"></div>Premium ve güvenli ürünler</div>
+      <div class="intro-feature"><div class="feature-dot"></div>Hijyenik ve modern salon ortamı</div>
+      <div class="intro-feature"><div class="feature-dot"></div>Kişiye özel bakım planları</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="hizmetler">
+  <div class="section-header">
+    <span class="section-label">Hizmetlerimiz</span>
+    <h2>Size özel <em>premium</em> bakım hizmetleri</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <h3>Cilt Bakımı</h3>
+      <p>Cildinizin ihtiyacına özel temizleme, nemlendirme ve yenileme uygulamaları ile pırıl pırıl bir cilt.</p>
+      <span class="service-arrow">Detay →</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <h3>Lazer Epilasyon</h3>
+      <p>Kalıcı sonuçlar için en son teknoloji lazer sistemleriyle güvenli ve etkili epilasyon.</p>
+      <span class="service-arrow">Detay →</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <h3>Kalıcı Makyaj</h3>
+      <p>Kaş, dudak ve eyeliner için profesyonel kalıcı makyaj uygulamalarıyla her gün mükemmel görünün.</p>
+      <span class="service-arrow">Detay →</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <h3>İpek Kirpik</h3>
+      <p>Doğal ve göz alıcı bir bakış için kişiye özel ipek kirpik uygulaması.</p>
+      <span class="service-arrow">Detay →</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <h3>Manikür & Pedikür</h3>
+      <p>El ve ayak bakımında jel, kalıcı oje ve özel tasarım seçenekleriyle profesyonel uygulama.</p>
+      <span class="service-arrow">Detay →</span>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <h3>Masaj & SPA</h3>
+      <p>Stres atmanızı ve kendinizi yenilemenizi sağlayan özel masaj ve spa uygulamaları.</p>
+      <span class="service-arrow">Detay →</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="galeri">
+  <div class="section-header">
+    <span class="section-label">Galeri</span>
+    <h2>Çalışmalarımızdan <em>seçmeler</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <div class="gallery-placeholder g1"></div>
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Cilt Bakımı</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder g2"></div>
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Kalıcı Makyaj</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder g3"></div>
+      <div class="gallery-overlay"><span class="gallery-overlay-text">İpek Kirpik</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder g4"></div>
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Manikür</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder g5"></div>
+      <div class="gallery-overlay"><span class="gallery-overlay-text">SPA</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="yorumlar">
+  <div class="section-header">
+    <span class="section-label">Müşteri Yorumları</span>
+    <h2>Müşterilerimiz <em>ne diyor?</em></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Velora Beauty'de cilt bakımı yaptırdım, inanılmaz sonuç. Uzmanlar gerçekten işinin ehli, bir daha başka yere gitmem."</p>
+      <span class="review-author">— Zeynep K.</span>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Lazer epilasyon seanslarında çok memnun kaldım. Temiz, hijyenik ortam ve güler yüzlü personel. Herkese tavsiye ederim."</p>
+      <span class="review-author">— Selin A.</span>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Kalıcı makyaj için doğru adrese geldim. Kaşlarım mükemmel oldu, her sabah aynaya bakınca mutlu oluyorum. Teşekkürler!"</p>
+      <span class="review-author">— Merve T.</span>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="instagram">
+  <div class="section-header">
+    <span class="section-label">Instagram</span>
+    <h2>Bizi <em>takip edin</em></h2>
+  </div>
+  <div class="instagram-grid">
+    <div class="insta-item"><div class="insta-placeholder ip1"></div></div>
+    <div class="insta-item"><div class="insta-placeholder ip2"></div></div>
+    <div class="insta-item"><div class="insta-placeholder ip3"></div></div>
+    <div class="insta-item"><div class="insta-placeholder ip4"></div></div>
+    <div class="insta-item"><div class="insta-placeholder ip5"></div></div>
+  </div>
+  <div class="insta-handle">
+    <a href="https://instagram.com/velorabeauty" target="_blank">@velorabeauty</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="iletisim">
+  <div class="contact-left">
+    <span class="section-label">İletişim</span>
+    <h2>Randevunuzu <em>alın,</em> kendinize vakit ayırın</h2>
+    <p>Hizmetlerimiz hakkında bilgi almak veya randevu oluşturmak için bizimle iletişime geçin. Size en uygun saati birlikte belirleyelim.</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <span class="contact-item-label">Adres</span>
+          <span class="contact-item-value">Aksaray Merkez, Aksaray</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <span class="contact-item-label">Telefon</span>
+          <span class="contact-item-value">+90 XXX XXX XX XX</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <span class="contact-item-label">Çalışma Saatleri</span>
+          <span class="contact-item-value">Hafta içi & Cumartesi: 09:00 – 20:00</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🌐</div>
+        <div>
+          <span class="contact-item-label">Web Sitesi</span>
+          <span class="contact-item-value">velorabeauty.com.tr</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <h3>Randevu Formu</h3>
+    <div class="form-group">
+      <label>Adınız Soyadınız</label>
+      <input type="text" placeholder="Adınızı girin">
+    </div>
+    <div class="form-group">
+      <label>Telefon Numarası</label>
+      <input type="tel" placeholder="05XX XXX XX XX">
+    </div>
+    <div class="form-group">
+      <label>Hizmet Seçin</label>
+      <select>
+        <option>Cilt Bakımı</option>
+        <option>Lazer Epilasyon</option>
+        <option>Kalıcı Makyaj</option>
+        <option>İpek Kirpik</option>
+        <option>Manikür & Pedikür</option>
+        <option>Masaj & SPA</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Notunuz (İsteğe Bağlı)</label>
+      <textarea placeholder="Eklemek istediğiniz bir not..."></textarea>
+    </div>
+    <button class="form-submit">Randevu Oluştur</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">Velora <span>Beauty</span></a>
+      <p>Premium güzellik ve bakım hizmetleriyle size özel bir deneyim sunuyoruz. Kendinizi en iyi hissettirecek yer.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Hızlı Linkler</h4>
+      <ul>
+        <li><a href="#">Ana Sayfa</a></li>
+        <li><a href="#hizmetler">Hizmetler</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#yorumlar">Yorumlar</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>İletişim</h4>
+      <ul>
+        <li><a href="#">Aksaray, Türkiye</a></li>
+        <li><a href="tel:+90">+90 XXX XXX XX XX</a></li>
+        <li><a href="https://wa.me/90">WhatsApp</a></li>
+        <li><a href="https://instagram.com/velorabeauty">@velorabeauty</a></li>
+        <li><a href="https://velorabeauty.com.tr">velorabeauty.com.tr</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Velora Beauty — Tüm Hakları Saklıdır</span>
+    <a href="https://velorabeauty.com.tr">velorabeauty.com.tr</a>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/90" class="whatsapp-btn" target="_blank" title="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>
